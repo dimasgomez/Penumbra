@@ -24,8 +24,8 @@ function scanFiles(dir: string, extRe: RegExp, baseDir = dir): string[] {
 }
 
 export default defineConfig(() => {
-  base: '/penumbra/', // <--- ESSA É A LINHA QUE CONSERTA A TELA BRANCA NO GITHUB!
   return {
+    base: '/penumbra/', // <--- ESSA É A LINHA QUE CONSERTA A TELA BRANCA NO GITHUB!
     plugins: [
       react(),
       tailwindcss(),
