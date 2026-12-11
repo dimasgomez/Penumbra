@@ -3,7 +3,7 @@ name: Publicar no GitHub Pages
 on:
   push:
     branches:
-      - main  # Se a sua branch principal se chamar "master", mude aqui para "master"
+      - main
 
 permissions:
   contents: read
@@ -31,7 +31,6 @@ jobs:
 
       - name: Corrigir esbuild e Instalar dependências
         run: |
-          # Aplica a mesma correção genial do seu install.sh
           sed -i -E 's/("esbuild"[[:space:]]*:[[:space:]]*)"[~^]?0\.25\.[0-9]+"/\1"^0.28.0"/' package.json
           npm install --force
 
@@ -44,7 +43,7 @@ jobs:
       - name: Fazer upload dos arquivos do jogo
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './dist' # O Vite salva tudo pronto aqui dentro
 
       - name: Publicar no ar!
         id: deployment
