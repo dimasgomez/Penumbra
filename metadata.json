@@ -1,0 +1,8 @@
+{
+  "name": "Penumbra-v1.08",
+  "description": "Mudando o layout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
