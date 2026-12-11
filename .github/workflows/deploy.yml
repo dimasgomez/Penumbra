@@ -27,10 +27,13 @@ jobs:
       - name: Configurar o Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24  # <-- Atualizado para a versão 24
+          node-version: 24
 
-      - name: Instalar dependências
-        run: npm install
+      - name: Corrigir esbuild e Instalar dependências
+        run: |
+          # Aplica a mesma correção genial do seu install.sh
+          sed -i -E 's/("esbuild"[[:space:]]*:[[:space:]]*)"[~^]?0\.25\.[0-9]+"/\1"^0.28.0"/' package.json
+          npm install --force
 
       - name: Construir o jogo (Build)
         run: npm run build
