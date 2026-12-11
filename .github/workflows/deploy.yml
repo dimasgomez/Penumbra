@@ -27,8 +27,7 @@ jobs:
       - name: Configurar o Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 24  # <-- Atualizado para a versão 24
 
       - name: Instalar dependências
         run: npm install
@@ -42,7 +41,7 @@ jobs:
       - name: Fazer upload dos arquivos do jogo
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'  # O Vite gera o jogo pronto dentro dessa pasta
+          path: './dist'
 
       - name: Publicar no ar!
         id: deployment
